@@ -3,7 +3,7 @@ services:
     image: lscr.io/linuxserver/smokeping:latest
     container_name: smokeping
     hostname: smokeping #optional
-    user: "${UID_GID:-1000:1000}"
+    # user: "${UID_GID:-1000:1000}"
     env_file:
       - ../shared.env
     environment:

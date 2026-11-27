@@ -1,5 +1,11 @@
 include:
   # - path: backrest/docker-compose.yml
   #   env_file: desktop.env
-  - path: smokeping/docker-compose.yml
+  # - path: smokeping/docker-compose.yml
+  #   env_file: desktop.env
+  - path: webdav/docker-compose.yml
     env_file: desktop.env
+  - path: tsdproxy/docker-compose.yml
+    env_file: 
+      - tsdproxy/nuc.env
+      - desktop.env
