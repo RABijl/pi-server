@@ -1,0 +1,13 @@
+- name: setup homelab
+  hosts: homelabs
+  become: yes
+  roles:
+    # could be useful to manage containers in the future
+    # - geerlingguy.pip
+    - geerlingguy.docker
+
+  pre_tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: true
+        cache_valid_time: 3600
