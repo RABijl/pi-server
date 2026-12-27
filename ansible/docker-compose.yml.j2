@@ -1,0 +1,10 @@
+services:
+  nginx:
+    image: nginx
+    container_name: nginx
+    ports:
+      - "8081:80"
+    env:
+      - TZ=Europoe/Amsterdam
+      - PUID=1000
+      - PGID=1000

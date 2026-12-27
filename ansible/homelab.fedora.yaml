@@ -1,0 +1,52 @@
+ - name: setup homelab
+   hosts: homelabs
+   become: yes
+   vars_files:
+   - secret
+   # roles:
+   tasks:
+   - name: install podman on fedora
+     ansible.builtin.dnf:
+       name:
+         - podman
+         - podman-compose
+       state: present
+     when: ansible_facts["os_family"] == 'RedHat'
+
+   - name: add podman user
+     ansible.builtin.user:
+       name: "{{ podman_user }}"
+       state: present
+
+   - name: enable linger of podman user
+     ansible.builtin.command:
+       cmd: loginctl enable-linger {{ podman_user }}
+
+   - name: set subuids for podman user
+     ansible.builtin.lineinfile:
+       path: /etc/subuid
+       line: "{{ podman_user }}:100000:65536"
+       create: true
+       mode: '0644'
+
+   - name: set subgids for podman user
+     ansible.builtin.lineinfile:
+       path: /etc/subgid
+       line: "{{ podman_user }}:100000:65536"
+       create: true
+       mode: '0644'
+
+   - name: create podman directory
+     ansible.builtin.file:
+       path: "{{ podman_working_dir }}"
+       state: directory
+       owner: "{{ podman_user }}"
+       group: "{{ podman_user }}"
+       mode: '0755'
+
+   - name: create compose file
+     ansible.builtin.template:
+       src: docker-compose.yml.j2
+       dest: "{{ podman_working_dir }}/docker-compose.yml"
+       owner: "{{ podman_user }}"
+       group: "{{ podman_user }}"
